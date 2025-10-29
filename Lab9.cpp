@@ -81,12 +81,30 @@ void add_matricies(vector<vector<int> > &matrix_one, vector<vector<int> > &matri
     print_matrix(matrix_sum);
 }
 
+void multiply_matricies(vector<vector<int> > &matrix_first, vector<vector<int> > &matrix_second, int N) {
+    int col_num = N, row_num = N; //For tracking the current column and row number in the process
+    vector<vector<int> > matrix_product;
+    matrix_product.assign(N, vector<int>(N));
+    //For each row in first matrix
+    for (int i = 0; i < N; i++) {
+        //For each column in second matrix
+        for (int j = 0; j < N; j++) {
+            //For each element in the row/column
+            for (int k = 0; k < N; k++) {
+                matrix_product[i][j] += matrix_first[i][k] * matrix_second[k][j];
+            }
+        }
+    }
+    cout << "Matrix Multiplication: \n";
+    print_matrix(matrix_product);
+}
+
 int main() {
     int N; //Size of the N value of matrix NxN will be stored here
     vector<vector<int> > matrix_one, matrix_two; //Vector variable for both matricies
     load_matrix_data(matrix_one, matrix_two, N); //Loads the matrix data (lab problem 1)
     add_matricies(matrix_one, matrix_two, N); //Function adds two matricies and displays result (lab problem 2)
-
+    multiply_matricies(matrix_one, matrix_two, N); //Multiplies two matricies and displays dot product (lab problem 3)
     return 0; //Execute main successfully
 }
 
